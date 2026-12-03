@@ -26,6 +26,9 @@ Kişisel / CV projesi. Önce web (desktop + mobil uyumlu), en sonda PWA desteği
 
 Sonraya kalanlar: detaylı AI tavsiyeleri, grafikli analiz sayfası, benzer soru üretme, LGS/KPSS içeriği, 3D ders ikonları, PWA.
 
+**Yayına almadan önce yapılacaklar:**
+- [ ] E-posta doğrulamayı aç: Supabase panelinde "Confirm email" geliştirme sırasında kapalı. Yayından önce açılır, `app/auth/confirm/route.ts` eklenir ve e-posta şablonu bu route'a yönlendirilir.
+
 ## Veri modeli
 
 `exams`, `subjects` ve `topics` sabit veridir ve migration ile yüklenir (`seed.sql` kullanılmaz). AI konuyu **serbest metin olarak üretmez**, sadece bu listeden seçer.
