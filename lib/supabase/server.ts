@@ -1,0 +1,32 @@
+// Supabase client for Server Components, Server Functions and Route Handlers.
+// It acts as the signed-in user, so RLS applies to every query.
+//
+// With cacheComponents on, reading cookies makes the caller dynamic:
+// render components that use this client inside a <Suspense> boundary,
+// and never call it inside `use cache`.
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+import { supabasePublishableKey, supabaseUrl } from "./env";
+
+export async function createClient() {
+  // A new client per request: never share one between users.
+  const cookieStore = await cookies();
+
+  return createServerClient(supabaseUrl, supabasePublishableKey, {
+    cookies: {
+      getAll() {
+        return cookieStore.getAll();
+      },
+      setAll(cookiesToSet) {
+        try {
+          for (const { name, value, options } of cookiesToSet) {
+            cookieStore.set(name, value, options);
+          }
+        } catch {
+          // Server Components cannot write cookies. That is fine:
+          // proxy.ts refreshes the session before rendering starts.
+        }
+      },
+    },
+  });
+}
