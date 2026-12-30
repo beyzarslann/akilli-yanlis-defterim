@@ -26,3 +26,8 @@ export const QUESTION_STATUS_LABELS: Record<QuestionStatus, string> = {
   learning: "Öğreniliyor",
   learned: "Öğrendim",
 };
+
+/** Where the photo of a question lives in the "questions" Storage bucket. */
+export function questionImagePath(userId: string, questionId: string): string {
+  return `${userId}/${questionId}.jpg`;
+}

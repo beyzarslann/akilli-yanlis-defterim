@@ -28,6 +28,7 @@ Sonraya kalanlar: detaylı AI tavsiyeleri, grafikli analiz sayfası, benzer soru
 
 **Yayına almadan önce yapılacaklar:**
 - [ ] E-posta doğrulamayı aç: Supabase panelinde "Confirm email" geliştirme sırasında kapalı. Yayından önce açılır, `app/auth/confirm/route.ts` eklenir ve e-posta şablonu bu route'a yönlendirilir.
+- [ ] Gemini gizlilik kararı: Ücretsiz katmanda Google, gönderilen içeriği ürünlerini geliştirmek için kullanabilir. Gerçek öğrencilere açmadan önce ya ücretli katmana geçilir ya da bu, kayıt ve soru ekleme ekranlarında açıkça belirtilir.
 
 ## Veri modeli
 
