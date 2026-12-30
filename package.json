@@ -11,6 +11,7 @@
     "db:types": "supabase gen types --remote --lang typescript --schema public > lib/supabase/database.types.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "heic-to": "^1.6.7",

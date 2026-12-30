@@ -4,11 +4,10 @@
 // Drawing on a canvas also drops EXIF data, so the GPS location that phones
 // store in photos never leaves the device.
 
+import { MAX_BYTES } from "./limits.ts";
+
 /** Longest side of the output in pixels. */
 export const MAX_SIDE = 1600;
-
-/** Upper limit for the output. The Storage bucket itself allows 5 MB. */
-export const MAX_BYTES = 2 * 1024 * 1024;
 
 /** Tried in order until the file fits into MAX_BYTES. */
 const JPEG_QUALITIES = [0.85, 0.7, 0.55];

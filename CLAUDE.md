@@ -11,7 +11,7 @@ Kişisel / CV projesi. Önce web (desktop + mobil uyumlu), en sonda PWA desteği
 - **Supabase**: Auth, Postgres, Storage (soru görselleri)
 - **Zustand**: Sadece gerçekten global olan client state için (tema vb.). Sunucu verisi için gereksiz store açma.
 - **Framer Motion**: Sade geçişler için, abartı animasyon yok.
-- **AI**: Görsel analizi yapabilen (vision) bir LLM API'si. Sağlayıcı henüz seçilmedi, ücretsiz kotası olan bir modelle başlanacak. AI çağrıları tek bir modülde (`lib/ai/`) toplanmalı ki sağlayıcı kolayca değiştirilebilsin.
+- **AI**: Görsel analizi yapabilen (vision) bir LLM API'si. Google Gemini ücretsiz katmanı (`@google/genai`) ile başlandı, model `GEMINI_MODEL` ile değiştirilebilir. AI çağrıları tek bir modülde (`lib/ai/`) toplanmalı ki sağlayıcı kolayca değiştirilebilsin.
 
 ## MVP kapsamı
 
@@ -59,7 +59,7 @@ questions  id, user_id, topic_id, image_path, note,
 
 1. Görsel → API route (server-side, API anahtarı asla client'a gitmez).
 2. Prompt'a kullanıcının sınavına ait ders/konu listesi verilir.
-3. Model **structured JSON** döner: `{ subject_id, topic_id, confidence, solution: { steps, answer, likely_mistake } }`.
+3. Model **structured JSON** döner: `{ is_question, topic_id, confidence, solution: { steps, answer, likely_mistake } }`. `subject_id` modelden istenmez, `topic_id`'den bulunur.
 4. Çıktı Zod ile doğrulanır. Geçersizse kullanıcı ders/konuyu elle seçer.
 
 ## Aralıklı tekrar
