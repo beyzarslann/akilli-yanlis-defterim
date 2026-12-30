@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildNotebook, notebookHref, resolveSelection } from "./notebook.ts";
+import { addedLabel, buildNotebook, notebookHref, resolveSelection } from "./notebook.ts";
 
 const TODAY = "2026-12-30";
 const catalog = [
@@ -92,4 +92,10 @@ test("links select what they were made for", () => {
     "limit",
     "learning",
   ]);
+});
+
+test("the added date is a Türkiye day, with the year only for other years", () => {
+  assert.equal(addedLabel("2026-11-30T12:00:00+00:00", TODAY), "30 Kas");
+  assert.equal(addedLabel("2026-11-29T22:30:00+00:00", TODAY), "30 Kas"); // 01:30 in Türkiye
+  assert.equal(addedLabel("2025-11-30T12:00:00+00:00", TODAY), "30 Kas 2025");
 });

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { QuestionPhoto } from "@/components/ui/question-photo";
 import type { Solution } from "@/lib/ai/analysis";
+import { notebookHref } from "@/lib/notebook";
 import {
   MISTAKE_TYPE_LABELS,
   QUESTION_STATUS_LABELS,
@@ -13,7 +15,9 @@ import { SolutionCard } from "./solution-card";
 
 export type QuestionDetail = {
   id: string;
+  subjectId: string;
   subject: string;
+  topicId: string;
   topic: string;
   mistakeType: MistakeType;
   status: QuestionStatus;
@@ -31,11 +35,16 @@ export function QuestionView({ question }: { question: QuestionDetail }) {
   return (
     <div className="flex flex-col gap-[22px]">
       <header>
-        {/* "Defterim" becomes a link once that page exists. */}
-        <p className="text-sm font-medium text-mu">
-          Defterim / {subject} / {topic}
-        </p>
-        <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+        <nav aria-label="Konum">
+          <ol className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-mu">
+            <Crumb href="/defterim">Defterim</Crumb>
+            <li aria-hidden>/</li>
+            <Crumb href={notebookHref({ subjectId: question.subjectId })}>{subject}</Crumb>
+            <li aria-hidden>/</li>
+            <Crumb href={notebookHref({ topicId: question.topicId })}>{topic}</Crumb>
+          </ol>
+        </nav>
+        <div className="flex flex-wrap items-center gap-2.5">
           <h1 className="font-heading text-[30px] leading-tight font-bold tracking-tight">{topic}</h1>
           <Chip>{MISTAKE_TYPE_LABELS[mistakeType]}</Chip>
           <Chip className={status === "learned" ? "text-ac" : "text-ac2"}>
@@ -78,6 +87,19 @@ export function QuestionView({ question }: { question: QuestionDetail }) {
         />
       </div>
     </div>
+  );
+}
+
+function Crumb({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <li>
+      <Link
+        href={href}
+        className="inline-flex min-h-11 items-center text-mu underline-offset-4 hover:text-tx hover:underline"
+      >
+        {children}
+      </Link>
+    </li>
   );
 }
 

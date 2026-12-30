@@ -27,7 +27,7 @@ export async function getQuestion(supabase: SupabaseClient<Database>, id: string
   const { data, error } = await supabase
     .from("questions")
     .select(
-      "note, mistake_type, status, review_count, next_review_at, ai_solution, solution_reported_at, image_path, topics(name, subjects(name, section))",
+      "note, mistake_type, status, review_count, next_review_at, ai_solution, solution_reported_at, image_path, topics(id, name, subjects(id, name, section))",
     )
     .eq("id", id)
     .maybeSingle();

@@ -2,7 +2,7 @@
 // questions grouped by subject and topic, and what the URL selects.
 import type { CatalogSubject } from "./catalog";
 import type { QuestionStatus } from "./questions";
-import { addDays } from "./review.ts";
+import { addDays, turkeyToday } from "./review.ts";
 
 /** The few columns needed to count questions. */
 export type NotebookRow = { topic_id: string; next_review_at: string | null };
@@ -127,4 +127,16 @@ export function notebookHref(
   );
   if (status) params.set("durum", STATUS_SLUGS[status]);
   return `/defterim?${params}`;
+}
+
+/** "30 Ara", for a timestamp from the database. Shown on the question cards. */
+export function addedLabel(createdAt: string, today: string): string {
+  const added = new Date(createdAt);
+  return added.toLocaleDateString("tr-TR", {
+    timeZone: "Europe/Istanbul",
+    day: "numeric",
+    month: "short",
+    // The year only matters when it is not this one.
+    year: turkeyToday(added).slice(0, 4) === today.slice(0, 4) ? undefined : "numeric",
+  });
 }

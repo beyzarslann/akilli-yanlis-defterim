@@ -40,7 +40,9 @@ async function QuestionLoader({ params }: Pick<PageProps<"/soru/[id]">, "params"
     <QuestionView
       question={{
         id,
+        subjectId: question.topics.subjects.id,
         subject: subjectLabel(question.topics.subjects),
+        topicId: question.topics.id,
         topic: question.topics.name,
         mistakeType: question.mistake_type,
         status: question.status,

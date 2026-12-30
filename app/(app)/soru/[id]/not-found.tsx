@@ -8,8 +8,8 @@ export default function QuestionNotFound() {
         Soru bulunamadı
       </h1>
       <p className="text-mu">Bu soru silinmiş olabilir ya da adres yanlış.</p>
-      <Link href="/" className={buttonClass("primary", "mt-2")}>
-        Ana sayfaya dön
+      <Link href="/defterim" className={buttonClass("primary", "mt-2")}>
+        Defterime dön
       </Link>
     </div>
   );
