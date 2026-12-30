@@ -8,9 +8,11 @@ import {
   type MistakeType,
   type QuestionStatus,
 } from "@/lib/questions";
+import { LearnedButton } from "./question-buttons";
 import { SolutionCard } from "./solution-card";
 
 export type QuestionDetail = {
+  id: string;
   subject: string;
   topic: string;
   mistakeType: MistakeType;
@@ -19,11 +21,12 @@ export type QuestionDetail = {
   photoUrl: string | null; // null: the photo could not be loaded
   nextReview: string;
   solution: Solution | null;
+  solutionReported: boolean;
 };
 
 // Pure view: all data comes in through props.
 export function QuestionView({ question }: { question: QuestionDetail }) {
-  const { subject, topic, mistakeType, status, note, photoUrl, nextReview, solution } = question;
+  const { id, subject, topic, mistakeType, status, note, photoUrl, nextReview } = question;
 
   return (
     <div className="flex flex-col gap-[22px]">
@@ -59,13 +62,20 @@ export function QuestionView({ question }: { question: QuestionDetail }) {
               </>
             )}
           </section>
-          <Card>
-            <h2 className="text-sm text-mu">Sonraki tekrar</h2>
-            <p className="mt-0.5 font-semibold">{nextReview}</p>
+          <Card className="flex flex-wrap items-center gap-3.5">
+            <div className="grow">
+              <h2 className="text-sm text-mu">Sonraki tekrar</h2>
+              <p className="mt-0.5 font-semibold">{nextReview}</p>
+            </div>
+            <LearnedButton id={id} learned={status === "learned"} />
           </Card>
         </div>
 
-        <SolutionCard solution={solution} />
+        <SolutionCard
+          questionId={id}
+          solution={question.solution}
+          reported={question.solutionReported}
+        />
       </div>
     </div>
   );

@@ -1,8 +1,15 @@
-import { Sparkles } from "lucide-react";
+import { Sparkles, TriangleAlert } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import type { Solution } from "@/lib/ai/analysis";
+import { ReportSolutionButton } from "./question-buttons";
 
-export function SolutionCard({ solution }: { solution: Solution | null }) {
+type SolutionCardProps = {
+  questionId: string;
+  solution: Solution | null;
+  reported: boolean; // the student said the solution is wrong
+};
+
+export function SolutionCard({ questionId, solution, reported }: SolutionCardProps) {
   return (
     <Card className="flex min-w-0 flex-col gap-4 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -19,6 +26,12 @@ export function SolutionCard({ solution }: { solution: Solution | null }) {
 
       {solution ? (
         <>
+          {reported && (
+            <p className="flex items-start gap-2.5 rounded-control border border-ac2 px-3.5 py-2.5 text-sm text-ac2">
+              <TriangleAlert aria-hidden size={18} className="mt-px shrink-0" />
+              Bu çözümü hatalı olarak bildirdin. Cevaba güvenme, öğretmenine ya da kitabına danış.
+            </p>
+          )}
           <ol className="flex flex-col gap-3">
             {solution.steps.map((step, index) => (
               <li key={index} className="flex gap-3">
@@ -38,9 +51,10 @@ export function SolutionCard({ solution }: { solution: Solution | null }) {
           <p className="rounded-control bg-sf2 px-4 py-3.5 text-sm leading-normal wrap-anywhere">
             <b className="text-ac2">Senin hatan muhtemelen:</b> {solution.likely_mistake}
           </p>
-          <p className="border-t border-ln pt-3.5 text-sm text-mu">
-            Çözüm yapay zekâ ile üretildi, hatalı olabilir.
-          </p>
+          <div className="flex flex-wrap items-center gap-2.5 border-t border-ln pt-3.5">
+            <p className="grow text-sm text-mu">Çözüm yapay zekâ ile üretildi, hatalı olabilir.</p>
+            <ReportSolutionButton id={questionId} reported={reported} />
+          </div>
         </>
       ) : (
         <p className="text-mu">

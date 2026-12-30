@@ -39,6 +39,7 @@ async function QuestionLoader({ params }: Pick<PageProps<"/soru/[id]">, "params"
   return (
     <QuestionView
       question={{
+        id,
         subject: subjectLabel(question.topics.subjects),
         topic: question.topics.name,
         mistakeType: question.mistake_type,
@@ -47,6 +48,7 @@ async function QuestionLoader({ params }: Pick<PageProps<"/soru/[id]">, "params"
         photoUrl: question.photoUrl,
         nextReview: reviewLabel(question, turkeyToday()),
         solution: question.ai_solution,
+        solutionReported: question.solution_reported_at !== null,
       }}
     />
   );

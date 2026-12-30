@@ -33,6 +33,7 @@ export function ReviewForm({
 
   const topics = catalog.find((s) => s.id === draft.subjectId)?.topics ?? [];
   const analyzing = draft.analysis.status === "running";
+  const saveLabel = draft.analysis.status === "done" ? "Deftere ekle ve çözümü gör" : "Deftere ekle";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -140,9 +141,8 @@ export function ReviewForm({
       )}
 
       <div className="flex flex-wrap gap-2.5">
-        {/* Becomes "Deftere ekle ve çözümü gör" once the question page exists. */}
         <Button type="submit" disabled={analyzing || saving} className="min-h-12 grow">
-          {analyzing ? "Soru inceleniyor…" : saving ? "Kaydediliyor…" : "Deftere ekle"}
+          {analyzing ? "Soru inceleniyor…" : saving ? "Kaydediliyor…" : saveLabel}
         </Button>
         <Button variant="ghost" onClick={onCancel} disabled={saving} className="min-h-12">
           Vazgeç

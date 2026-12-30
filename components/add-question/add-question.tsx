@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useReducer, useRef, useState } from "react";
+import { useLayoutEffect, useReducer, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Camera, LoaderCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { QuestionPhoto } from "@/components/ui/question-photo";
@@ -12,7 +13,6 @@ import { AnalysisBanner } from "./analysis-banner";
 import { PhotoInput } from "./photo-input";
 import { ReviewForm } from "./review-form";
 import { SAVE_ERRORS, saveQuestion } from "./save-question";
-import { SavedPanel } from "./saved-panel";
 import { Steps } from "./steps";
 
 const PHOTO_ERRORS: Record<ImageErrorCode, string> = {
@@ -29,10 +29,18 @@ export function AddQuestion({ userId, catalog }: AddQuestionProps) {
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
-  // Next keeps this page's state after leaving it. Coming back should start a
-  // new question, not show the old success message.
-  useLayoutEffect(() => () => setSaved(false), []);
+  const router = useRouter();
+  const [opening, startOpening] = useTransition();
+  const busy = saving || opening;
+  // Next hides this page instead of unmounting it, so a save can finish after
+  // the student has moved on to another page.
+  const visible = useRef(false);
+  useLayoutEffect(() => {
+    visible.current = true;
+    return () => {
+      visible.current = false;
+    };
+  }, []);
   // The running analysis. Aborted when its photo is replaced or removed.
   const request = useRef<AbortController | null>(null);
 
@@ -93,11 +101,17 @@ export function AddQuestion({ userId, catalog }: AddQuestionProps) {
       setSaveError(SAVE_ERRORS[error]);
       return;
     }
-    clear();
-    setSaved(true);
+    if (!visible.current) {
+      clear(); // do not pull the student away from the page they went to
+      return;
+    }
+    // One transition: the filled form stays until the question page is ready,
+    // and is empty when the student comes back.
+    startOpening(() => {
+      clear();
+      router.push(`/soru/${photo.id}`);
+    });
   }
-
-  if (saved) return <SavedPanel onAddAnother={() => setSaved(false)} />;
 
   const { photo } = draft;
   const topicName = catalog
@@ -138,7 +152,7 @@ export function AddQuestion({ userId, catalog }: AddQuestionProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <Steps current={2} />
+      <Steps current={busy ? 3 : 2} />
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <section className="flex min-w-0 flex-col gap-3" aria-label="Fotoğraf">
           <div className="paper relative overflow-hidden rounded-card border border-ln pt-7 pr-6 pb-14 pl-16 lg:min-h-[380px]">
@@ -155,7 +169,7 @@ export function AddQuestion({ userId, catalog }: AddQuestionProps) {
           </div>
           <PhotoInput
             onPick={handlePick}
-            disabled={preparing || saving}
+            disabled={preparing || busy}
             className="flex min-h-[46px] items-center justify-center rounded-control font-medium text-mu"
           >
             {preparing ? "Fotoğraf hazırlanıyor…" : "Başka fotoğraf seç"}
@@ -176,7 +190,7 @@ export function AddQuestion({ userId, catalog }: AddQuestionProps) {
             catalog={catalog}
             onCancel={clear}
             onSave={() => void handleSave()}
-            saving={saving}
+            saving={busy}
             saveError={saveError}
           />
         </Card>
