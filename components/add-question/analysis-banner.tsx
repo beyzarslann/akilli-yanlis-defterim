@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ANALYZE_ERRORS } from "@/lib/add-question/analyze";
 import { UNSURE_BELOW, type AnalysisState } from "@/lib/add-question/draft";
 import type { CatalogSubject } from "@/lib/catalog";
-import { subjectLabel } from "./subject-label";
+import { subjectLabel } from "@/lib/subject-label";
 
 type AnalysisBannerProps = {
   analysis: AnalysisState;

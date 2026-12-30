@@ -3,6 +3,7 @@
 import { useLayoutEffect, useReducer, useRef, useState } from "react";
 import { Camera, LoaderCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { QuestionPhoto } from "@/components/ui/question-photo";
 import { requestAnalysis } from "@/lib/add-question/analyze";
 import { draftReducer, emptyDraft, newQuestionId } from "@/lib/add-question/draft";
 import type { CatalogSubject } from "@/lib/catalog";
@@ -141,14 +142,8 @@ export function AddQuestion({ userId, catalog }: AddQuestionProps) {
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <section className="flex min-w-0 flex-col gap-3" aria-label="Fotoğraf">
           <div className="paper relative overflow-hidden rounded-card border border-ln pt-7 pr-6 pb-14 pl-16 lg:min-h-[380px]">
-            <p className="text-sm font-medium text-mu">Yüklenen soru</p>
-            {/* next/image cannot optimize a photo that only exists in this tab. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photo.url}
-              alt="Yüklediğin sorunun fotoğrafı"
-              className="mt-3.5 max-h-[45vh] max-w-full -rotate-1 rounded-md bg-[#F7F4EC] p-2 shadow-[0_10px_24px_rgba(0,0,0,.25)] lg:max-h-[60vh]"
-            />
+            <p className="mb-3.5 text-sm font-medium text-mu">Yüklenen soru</p>
+            <QuestionPhoto src={photo.url} alt="Yüklediğin sorunun fotoğrafı" />
             {topicName && (
               <p
                 aria-hidden

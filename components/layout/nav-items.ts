@@ -16,10 +16,9 @@ export const navItems: NavItem[] = [
 
 // Decides which menu item is highlighted for the current URL.
 export function isActive(pathname: string, href: string): boolean {
-  // TODO(Beyza): Which item should be highlighted on these pages?
-  //   /                  -> Ana Sayfa only (every path starts with "/")
-  //   /defterim/...      -> Defterim? (sub-pages, if we add them)
-  //   /soru/abc-123      -> question detail: Defterim, or nothing?
-  // For now only an exact match is highlighted.
-  return pathname === href;
+  // A question (/soru/...) belongs to the notebook.
+  if (pathname.startsWith("/soru/")) return href === "/defterim";
+  // The page itself and its sub-pages. The added "/" keeps similar names apart
+  // and stops "/" (Ana Sayfa) from matching every page.
+  return pathname === href || pathname.startsWith(`${href}/`);
 }

@@ -6,7 +6,7 @@ import { Select } from "@/components/ui/select";
 import { validateDraft, type Draft, type DraftAction } from "@/lib/add-question/draft";
 import type { CatalogSubject } from "@/lib/catalog";
 import { MISTAKE_TYPE_LABELS, MISTAKE_TYPES } from "@/lib/questions";
-import { subjectLabel } from "./subject-label";
+import { subjectLabel } from "@/lib/subject-label";
 
 type ReviewFormProps = {
   draft: Draft;

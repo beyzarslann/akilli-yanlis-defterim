@@ -7,7 +7,9 @@ import {
   applyReview,
   initialReview,
   markLearned,
+  reviewLabel,
   turkeyToday,
+  undoLearned,
   type ReviewState,
 } from "./review.ts";
 
@@ -52,6 +54,39 @@ describe("markLearned", () => {
       review_count: 2,
       next_review_at: null,
     });
+  });
+});
+
+describe("undoLearned", () => {
+  test("starts over, also after all five reviews", () => {
+    for (const count of [0, 2, 5]) {
+      const learned = markLearned(learning(count));
+      assert.deepEqual(undoLearned(learned, TODAY), initialReview(TODAY));
+    }
+  });
+
+  test("does not touch a question that is still being learned", () => {
+    assert.deepEqual(undoLearned(learning(3), TODAY), learning(3));
+  });
+});
+
+describe("reviewLabel", () => {
+  const label = (next_review_at: string, review_count = 0) =>
+    reviewLabel({ status: "learning", review_count, next_review_at }, TODAY);
+
+  test("names close days, writes out the others", () => {
+    assert.equal(label("2026-12-11"), "Bugün · 1. tekrar");
+    assert.equal(label("2026-12-12"), "Yarın · 1. tekrar");
+    assert.equal(label("2026-12-14", 1), "14 Aralık · 2. tekrar");
+    assert.equal(label("2027-01-10", 4), "10 Ocak 2027 · 5. tekrar");
+  });
+
+  test("says how late an overdue review is", () => {
+    assert.equal(label("2026-12-08"), "3 gün gecikti · 1. tekrar");
+  });
+
+  test("learned questions have no next review", () => {
+    assert.equal(reviewLabel(markLearned(learning(5)), TODAY), "Tekrar listesinden çıkarıldı");
   });
 });
 

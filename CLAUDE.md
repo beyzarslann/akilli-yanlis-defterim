@@ -23,6 +23,7 @@ Kişisel / CV projesi. Önce web (desktop + mobil uyumlu), en sonda PWA desteği
 5. **Soru detay**: Görsel, not, çözüm, sonraki tekrar tarihi, "Öğrendim" butonu.
 6. **Tekrar**: Bugün tekrar edilecek sorular (aralıklı tekrar).
 7. **Ana sayfa / analiz**: Toplam soru, bugünkü tekrar sayısı, öğrenilen soru sayısı, en zayıf konular, hata türü dağılımı, kısa tavsiye.
+8. **Soru silme**: Yanlış kaydedilen soru, onay alınarak fotoğrafıyla birlikte silinir. Defterim bittikten sonra eklenir.
 
 Sonraya kalanlar: detaylı AI tavsiyeleri, grafikli analiz sayfası, benzer soru üretme, LGS/KPSS içeriği, 3D ders ikonları, PWA.
 

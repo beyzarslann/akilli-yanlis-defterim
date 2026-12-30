@@ -31,3 +31,8 @@ export const QUESTION_STATUS_LABELS: Record<QuestionStatus, string> = {
 export function questionImagePath(userId: string, questionId: string): string {
   return `${userId}/${questionId}.jpg`;
 }
+
+/** A lowercase UUID, the same rule as the Storage policies. */
+export function isQuestionId(value: string): boolean {
+  return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value);
+}

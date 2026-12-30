@@ -55,6 +55,39 @@ export function markLearned(state: ReviewState): ReviewState {
 }
 
 /**
+ * Takes back "Öğrendim". Starts over from the first interval: after the last
+ * review (count 5) there is no interval left to continue with.
+ * A question that is still being learned stays as it is, so a double click
+ * cannot wipe its progress.
+ */
+export function undoLearned(state: ReviewState, today: string): ReviewState {
+  return state.status === "learned" ? initialReview(today) : state;
+}
+
+/** "Yarın · 1. tekrar". For the question page and review lists. */
+export function reviewLabel(state: ReviewState, today: string): string {
+  if (state.next_review_at === null) return "Tekrar listesinden çıkarıldı";
+  return `${dayLabel(state.next_review_at, today)} · ${state.review_count + 1}. tekrar`;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function dayLabel(date: string, today: string): string {
+  // Both are UTC midnights, so the difference is a whole number of days.
+  const days = (Date.parse(date) - Date.parse(today)) / DAY_MS;
+  if (days < 0) return `${-days} gün gecikti`;
+  if (days === 0) return "Bugün";
+  if (days === 1) return "Yarın";
+  return new Date(date).toLocaleDateString("tr-TR", {
+    timeZone: "UTC", // the string is already a Türkiye day, do not shift it
+    day: "numeric",
+    month: "long",
+    // The year only matters when it is not this one.
+    year: date.slice(0, 4) === today.slice(0, 4) ? undefined : "numeric",
+  });
+}
+
+/**
  * Result of one review on the review screen.
  *
  * Contract (lib/review.test.ts checks it):

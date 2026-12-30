@@ -3,14 +3,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { solutionSchema } from "../ai/analysis.ts";
-import { MISTAKE_TYPES, questionImagePath } from "../questions.ts";
+import { isQuestionId, MISTAKE_TYPES, questionImagePath } from "../questions.ts";
 import { initialReview } from "../review.ts";
 import type { Database } from "../supabase/database.types";
 
 // The browser sends this, so everything is checked again here. That includes
 // the AI answer: it went through the browser on its way back to us.
 export const questionInputSchema = z.object({
-  id: z.string().regex(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/), // same rule as Storage
+  id: z.string().refine(isQuestionId),
   topic_id: z.string().min(1),
   mistake_type: z.enum(MISTAKE_TYPES),
   note: z.string().trim().max(2000),
